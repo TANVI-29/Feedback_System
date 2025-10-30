@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>College Feedback System</title>
+    <style>
+      /* General Reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        color: #1e293b;
+      }
+
+      /* Container */
+      .container {
+        background: #ffffff;
+        padding: 3rem 4rem;
+        border-radius: 20px;
+        box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.15);
+        text-align: center;
+        max-width: 450px;
+        width: 100%;
+        animation: fadeIn 1s ease-in-out;
+      }
+
+      .container h1 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        color: #0f172a;
+      }
+
+      .container p {
+        font-size: 1rem;
+        color: #475569;
+        margin-bottom: 2rem;
+      }
+
+      /* Role Selection */
+      .role-selection {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .role-button {
+        text-decoration: none;
+        padding: 12px 30px;
+        border-radius: 30px;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: 0.3s;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        box-shadow: 0 5px 15px rgba(118, 75, 162, 0.3);
+      }
+
+      .role-button:hover {
+        transform: scale(1.05);
+        background: linear-gradient(135deg, #764ba2, #667eea);
+        box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4);
+      }
+
+      /* Animation */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Welcome to the College Feedback System</h1>
+      <p>Please select your role:</p>
+      <div class="role-selection">
+        <a href="student_login.html" class="role-button">Student</a>
+        <a href="faculty_login.html" class="role-button">Admin</a>
+      </div>
+    </div>
+  </body>
+</html>

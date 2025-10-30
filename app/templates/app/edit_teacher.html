@@ -1,0 +1,120 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Faculty</title>
+</head>
+<body>
+  <h1>Edit Faculty</h1>
+  <form method="post">
+    {% csrf_token %}
+
+    <label>Name:</label>
+    <input type="text" name="name" value="{{ teacher.name }}" required><br>
+
+    <label>Subject:</label>
+    <input type="text" name="subject" value="{{ teacher.subject }}" required><br>
+
+    <label>Year:</label>
+    <select name="year" required>
+       <option value="">--Select Year--</option>
+       <option value="SE" {% if student.student_class == "SE" %}selected{% endif %}>SE</option>
+       <option value="TE" {% if student.student_class == "TE" %}selected{% endif %}>TE</option>
+       <option value="BE" {% if student.student_class == "BE" %}selected{% endif %}>BE</option>
+    </select><br>
+
+    <label>Division:</label>
+    <input type="text" name="division" value="{{ teacher.division }}" required><br>
+    
+
+     <!-- Lab Checkbox -->
+  <p>Lab:</p>
+  <input type="checkbox" id="labCheck" name="lab" {% if teacher.lab %}checked{% endif %} onclick="toggleLabDropdown()" />
+  <label for="labCheck"></label>
+
+  <div id="batchContainer" style="display: {% if teacher.lab %}block{% else %}none{% endif %}">
+    <label for="labBatch">Batch:</label>
+    <select id="labBatch" name="labBatch">
+      <option value="">--Select Batch--</option>
+      <option value="b1" {% if teacher.lab_batch == "b1" %}selected{% endif %}>B1</option>
+      <option value="b2" {% if teacher.lab_batch == "b2" %}selected{% endif %}>B2</option>
+      <option value="b3" {% if teacher.lab_batch == "b3" %}selected{% endif %}>B3</option>
+      <option value="b4" {% if teacher.lab_batch == "b4" %}selected{% endif %}>B4</option>
+    </select>
+  </div>
+
+  <!-- Elective Checkbox -->
+  <p>Elective:</p>
+  <input type="checkbox" id="electiveCheck" name="elective" {% if teacher.elective %}checked{% endif %} onclick="toggleElectiveDropdown()" />
+  <label for="electiveCheck"></label>
+
+     
+
+
+
+    <!-- <label>Lab Batch:</label>
+    <select name="lab_batch" required>
+       <option value="">--Select Batch--</option>
+       <option value="B1" {% if student.lab_batch == "B1" %}selected{% endif %}>B1</option>
+       <option value="B2" {% if student.lab_batch == "B2" %}selected{% endif %}>B2</option>
+       <option value="B3" {% if student.lab_batch == "B3" %}selected{% endif %}>B3</option>
+       <option value="B4" {% if student.lab_batch == "B4" %}selected{% endif %}>B4</option>
+    </select><br> -->
+
+    <!-- <label>Elective:</label>
+    <select name="elective" required>
+       <option value="">--Select Elective--</option>
+       <option value="A" {% if student.elective == "A" %}selected{% endif %}>Statistics for AI & DS</option>
+       <option value="B" {% if student.elective == "B" %}selected{% endif %}>Internet of Things</option>
+       <option value="C" {% if student.elective == "C" %}selected{% endif %}>Advanced Algorithm</option>
+    </select><br> -->
+
+
+
+
+
+    <!-- <label>Userame:</label>
+    <input type="text" name="username" value="{{ student.username }}" required><br>
+
+    <label>Passward:</label>
+    <input type="password" name="password" value="{{ student.password }}" required><br>
+
+    <label>Roll No:</label>
+    <input type="text" name="roll_number" value="{{ student.roll_number }}" required><br>
+
+    <label>Year:</label>
+    <input type="text" name="student_class" value="{{ student.student_class }}" required><br>
+
+    <label>Division:</label>
+    <input type="text" name="division" value="{{ student.division }}" required><br>
+
+    <label>Lab Batch:</label>
+    <input type="text" name="lab_batch" value="{{ student.lab_batch }}" required><br>
+
+    <label>Elective:</label>
+    <input type="text" name="elective" value="{{ student.elective }}" required><br> -->
+    
+    <!-- <label for="labBatch">Batch:</label>
+<select id="labBatch" name="lab_batch" required>
+    <option value="">--Select Batch--</option>
+    <option value="B1" {% if student.lab_batch == "B1" %}selected{% endif %}>B1</option>
+    <option value="B2" {% if student.lab_batch == "B2" %}selected{% endif %}>B2</option>
+    <option value="B3" {% if student.lab_batch == "B3" %}selected{% endif %}>B3</option>
+    <option value="B4" {% if student.lab_batch == "B4" %}selected{% endif %}>B4</option>
+</select>
+
+<label for="elective">Elective:</label>
+<select id="elective" name="elective" required>
+    <option value="">--Select Elective--</option>
+    <option value="A" {% if student.elective == "A" %}selected{% endif %}>Statistics for AI & DS</option>
+    <option value="B" {% if student.elective == "B" %}selected{% endif %}>Internet of Things</option>
+    <option value="C" {% if student.elective == "C" %}selected{% endif %}>Advanced Algorithm</option>
+</select>
+<br> -->
+
+
+    <input type="submit" value="Update">
+    <a href="{% url 'app:teacher_list' %}">Cancel</a>
+  </form>
+</body>
+</html>

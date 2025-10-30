@@ -1,0 +1,35 @@
+:root {
+  --primary: #2b6cb0;
+  --primary-hover: #1e4e8c;
+  --bg: linear-gradient(180deg, #f5f8ff 0%, #fafcff 100%);
+}
+
+.form-container {
+  max-width: 640px;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h1::after {
+  content: "";
+  flex: 1;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), transparent);
+  border-radius: 3px;
+} 
+
+.radio-group {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* space between options */
+  margin: 8px 0;
+}
+
+.radio-group label {
+  margin-right: 20px;
+  cursor: pointer;
+}

@@ -1,0 +1,58 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Feedback List</title>
+</head>
+<body>
+  <h1>Feedback List</h1>
+
+  {% if messages %}
+    <script>
+      {% for message in messages %}
+        alert("{{ message }}");
+      {% endfor %}
+    </script>
+  {% endif %}
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Feedback ID</th>
+        <th>Student Roll Number</th>
+        <th>Teacher Name</th>
+        <th>Subject</th>
+        <th>Question 1</th>
+        <th>Question 2</th>
+        <th>Question 3</th>
+        <th>Question 4</th>
+        <th>Question 5</th>
+        <th>Average</th>
+        <th>Submitted at</th>
+      </tr>
+    </thead>
+    <tbody>
+       {% for f in feedbacks %}
+            <tr>
+                <td>{{f.id}}</td>
+                <td>{{ f.student.roll_number }}</td>
+                <td>Prof. {{ f.teacher.name }}</td>
+                <td>{{ f.teacher.subject}}</td>
+                <td>{{ f.q1 }}</td>
+                <td>{{ f.q2 }}</td>
+                <td>{{ f.q3 }}</td>
+                <td>{{ f.q4 }}</td>
+                <td>{{ f.q5 }}</td>
+                <td>{{ f.average|floatformat:2 }}</td>
+                <td>{{ f.submitted_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+            {% empty %}
+        <tr>
+          <td colspan="6">No feedback found.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teacher Registration</title>
+    <script>
+      function toggleLabDropdown() {
+        const labYes = document.getElementById("labYes");
+        const labNo = document.getElementById("labNo");
+        const batchDropdown = document.getElementById("batchContainer");
+        const electiveOptions = document.getElementById("electiveOptions");
+        const electiveContainer = document.getElementById("electiveContainer");
+
+        // Show batch only for Lab = Yes
+        batchDropdown.style.display = labYes.checked ? "block" : "none";
+
+        // When Lab = Yes, hide elective question and section entirely
+        if (labYes.checked) {
+          if (electiveOptions) electiveOptions.style.display = "none";
+          if (electiveContainer) electiveContainer.style.display = "none";
+        }
+
+        // When Lab = No, show elective question; elective section visibility via radios
+        if (labNo.checked) {
+          if (electiveOptions) electiveOptions.style.display = "block";
+          // Keep electiveContainer controlled by toggleElectiveDropdown
+        }
+      }
+
+      function toggleElectiveDropdown() {
+        const electiveContainer = document.getElementById("electiveContainer");
+        const yesRadio = document.getElementById("electiveYes");
+        electiveContainer.style.display = yesRadio.checked ? "block" : "none";
+
+        // Hide all elective dropdowns initially
+        document.getElementById("elective_se").style.display = "none";
+        document.getElementById("elective_te").style.display = "none";
+        document.getElementById("elective_be").style.display = "none";
+
+        if (yesRadio.checked) {
+          const year = document.getElementById("year").value;
+          if (year === "SE") {
+            document.getElementById("elective_se").style.display = "block";
+          } else if (year === "TE") {
+            document.getElementById("elective_te").style.display = "block";
+          } else if (year === "BE") {
+            document.getElementById("elective_be").style.display = "block";
+          }
+        }
+      }
+
+      function validateForm() {
+        const name = document.forms["teacherRegistration"]["name"].value;
+        const subject = document.forms["teacherRegistration"]["subject"].value;
+        const year = document.forms["teacherRegistration"]["year"].value;
+        const division =
+          document.forms["teacherRegistration"]["division"].value;
+        const isElective = document.querySelector(
+          'input[name="extensive"]:checked'
+        );
+        const isLab = document.querySelector('input[name="labRadio"]:checked');
+
+        if (!name || !subject || !year || !division || !isLab) {
+          alert("Please fill all required fields.");
+          return false;
+        }
+
+        // If Lab = No, user must answer the elective question
+        if (isLab.value === "no" && !isElective) {
+          alert("Please select if the subject is elective.");
+          return false;
+        }
+
+        if (isLab.value === "yes") {
+          const batch = document.getElementById("labBatch").value;
+          if (!batch) {
+            alert("Please select a batch.");
+            return false;
+          }
+        }
+
+        if (isElective && isElective.value === "yes") {
+          let elective = "";
+          if (year === "SE")
+            elective = document.getElementById("elective_se").value;
+          if (year === "TE")
+            elective = document.getElementById("elective_te").value;
+          if (year === "BE")
+            elective = document.getElementById("elective_be").value;
+
+          if (!elective) {
+            alert("Please select an elective.");
+            return false;
+          }
+        }
+        window.location.href = "demo.html";
+        alert("Registration successful!");
+        return false;
+      }
+
+      // Logout and back navigation guard
+      function logout() {
+        sessionStorage.clear();
+        if (window.history && window.history.pushState) {
+          window.history.pushState(null, "", window.location.href);
+          window.onpopstate = function () {
+            window.history.go(1);
+          };
+        }
+        window.location.replace("faculty_login.html");
+      }
+
+      (function guardBackNav() {
+        if (window.history && window.history.pushState) {
+          window.history.pushState(null, "", window.location.href);
+          window.onpopstate = function () {
+            window.history.go(1);
+          };
+        }
+      })();
+    </script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="teacher_registration.css" />
+  </head>
+  <body>
+     <nav>
+        <a class="brand" href="demo.html">
+            <i class="fa-solid fa-comments"></i>
+            <span>College Feedback</span>
+        </a>
+        <ul>
+            <li><a href="teacher_registration.html"><i class="fa-solid fa-chalkboard-user"></i> Teacher</a></li>
+            <li><a href="student_registration.html"><i class="fa-solid fa-user-graduate"></i> Student</a></li>
+            <li><a id="auth-link" href="faculty_login.html" onclick="event.preventDefault(); logout();"><i class="fa-solid fa-right-to-bracket"></i> Logout</a></li>
+        </ul>
+    </nav>
+    <div class="form-container">
+      <h1>Teacher Registration</h1>
+      <form
+        name="teacherRegistration"
+        onsubmit="return validateForm()"
+        action="demo.html"
+        method="post"
+      >
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="subject">Subject:</label>
+        <input type="text" id="subject" name="subject" required />
+
+        <label for="year">Year:</label>
+        <select name="year" id="year" required>
+          <option value="">--Select Year--</option>
+          <option value="BE">SE</option>
+          <option value="TE">TE</option>
+          <option value="SE">BE</option>
+        </select>
+
+        <label for="division">Division:</label>
+        <input type="text" id="division" name="division" required />
+
+        <p>Lab:</p>
+        <input
+          type="radio"
+          id="labYes"
+          name="labRadio"
+          value="yes"
+          onclick="toggleLabDropdown()"
+          required
+        />
+        <label for="labYes">Yes</label>
+        <input
+          type="radio"
+          id="labNo"
+          name="labRadio"
+          value="no"
+          onclick="toggleLabDropdown()"
+        />
+        <label for="labNo">No</label>
+
+        <div id="batchContainer" style="display: none">
+          <label for="labBatch">Batch:</label>
+          <select id="labBatch" name="lab">
+            <option value="">--Select Batch--</option>
+            <option value="b1">B1</option>
+            <option value="b2">B2</option>
+            <option value="b3">B3</option>
+            <option value="b4">B4</option>
+          </select>
+        </div>
+
+        <div id="electiveOptions">
+          <p>Is Elective?</p>
+          <input
+            type="radio"
+            id="electiveYes"
+            name="extensive"
+            value="yes"
+            onclick="toggleElectiveDropdown()"
+          />
+          <label for="electiveYes">Yes</label>
+          <input
+            type="radio"
+            id="electiveNo"
+            name="extensive"
+            value="no"
+            onclick="toggleElectiveDropdown()"
+          />
+          <label for="electiveNo">No</label>
+        </div>
+
+        <div id="electiveContainer" style="display: none">
+          <label for="elective_se" style="display: none">Elective (SE):</label>
+          <select id="elective_se" name="elective" style="display: none">
+            <option value="">--Select Elective--</option>
+            <option value="a">A</option>
+            <option value="b">B</option>
+            <option value="c">C</option>
+          </select>
+
+          <label for="elective_te" style="display: none">Elective (TE):</label>
+          <select id="elective_te" name="elective" style="display: none">
+            <option value="">--Select Elective--</option>
+            <option value="saids">SAIDS</option>
+            <option value="aa">Advanced Algorithms</option>
+            <option value="iot">Internet of Things</option>
+          </select>
+
+          <label for="elective_be" style="display: none">Elective (BE):</label>
+          <select id="elective_be" name="elective" style="display: none">
+            <option value="">--Select Elective--</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+          </select>
+        </div>
+
+        <div class="button-group">
+          <input type="submit" value="Confirm" />
+          <input
+            type="reset"
+            value="Reset"
+            onclick="toggleLabDropdown(); toggleElectiveDropdown()"
+          />
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

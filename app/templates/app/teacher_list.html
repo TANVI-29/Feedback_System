@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Faculty List</title>
+</head>
+<body>
+  <h1>Faculty List</h1>
+
+  {% if messages %}
+    <script>
+      {% for message in messages %}
+        alert("{{ message }}");
+      {% endfor %}
+    </script>
+  {% endif %}
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Subject</th>
+        <th>Year</th>
+        <th>Division</th>
+        <th>Lab Batch</th>
+        <th>Elective</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for teacher in teachers %}
+        <tr>
+          <td>{{ teacher.name }}</td>
+          <td>{{ teacher.subject }}</td>
+          <td>{{ teacher.year }}</td>
+          <td>{{ teacher.division }}</td>
+          <td>{{ teacher.lab_batch|default:"-" }}</td>
+          <td>{{ teacher.elective|yesno:"Yes,No" }}</td>
+          
+          <td>
+            <a href="{% url 'app:edit_teacher' teacher.id %}">Edit</a> |
+            <a href="{% url 'app:delete_teacher' teacher.id %}" onclick="return confirm('Are you sure?')">Delete</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="6">No faculty found.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

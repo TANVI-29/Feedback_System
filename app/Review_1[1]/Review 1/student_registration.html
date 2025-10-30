@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="student_registration.css">
+    <script>
+      function logout() {
+        sessionStorage.clear();
+        if (window.history && window.history.pushState) {
+          window.history.pushState(null, "", window.location.href);
+          window.onpopstate = function () {
+            window.history.go(1);
+          };
+        }
+        window.location.replace("faculty_login.html");
+      }
+
+      (function guardBackNav() {
+        if (window.history && window.history.pushState) {
+          window.history.pushState(null, "", window.location.href);
+          window.onpopstate = function () {
+            window.history.go(1);
+          };
+        }
+      })();
+      // For Student Registration form validation
+      function validateStudentForm(event) {
+        event.preventDefault(); // stop default form submission
+
+        const gr_no = document.getElementById("gr_no").value.trim();
+        const name = document.getElementById("name").value.trim();
+        const rollNumber = document.getElementById("rollNumber").value.trim();
+        const studentClass = document.getElementById("class").value;
+        const division = document.getElementById("division").value.trim();
+        const labBatch = document.getElementById("labBatch").value;
+        const elective = document.getElementById("elective").value;
+
+        if (!gr_no || !name || !rollNumber || !studentClass || !division || !labBatch || !elective) {
+          alert("All fields are required.");
+          return false;
+        }
+
+        // Redirect to demo.html
+        window.location.href = "demo.html";
+        alert("Registration successful!");
+        return false;
+      }
+
+      // For Upload form
+      function redirectAfterUpload(event) {
+        event.preventDefault(); // stop default form submission
+        const fileInput = document.getElementById("file").value;
+        if (!fileInput) {
+          alert("Please select a file to upload.");
+          return false;
+        }
+        window.location.href = "demo.html";
+        alert("File uploaded successfully!");
+        return false;
+      }
+    </script>
+  </head>
+  <body>
+     <nav>
+        <a class="brand" href="demo.html">
+            <i class="fa-solid fa-comments"></i>
+            <span>College Feedback</span>
+        </a>
+        <ul>
+            <li><a href="teacher_registration.html"><i class="fa-solid fa-chalkboard-user"></i> Teacher</a></li>
+            <li><a href="student_registration.html"><i class="fa-solid fa-user-graduate"></i> Student</a></li>
+            <li><a id="auth-link" href="faculty_login.html" onclick="event.preventDefault(); logout();"><i class="fa-solid fa-right-to-bracket"></i> Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Upload Box -->
+    <div class="upload-box">
+      <h2>Upload Excel or CSV File</h2>
+      <form onsubmit="return redirectAfterUpload(event)" enctype="multipart/form-data">
+        <label for="file">Select File:</label>
+        <input type="file" name="data_file" id="file" accept=".xlsx,.xls,.csv" required />
+        <br />
+        <button type="submit">Upload</button>
+      </form>
+    </div>
+
+    <!-- Student Registration -->
+    <div class="form-container">
+      <h1>Student Registration</h1>
+      <form onsubmit="return validateStudentForm(event)">
+        <label for="gr_no">Gr No:</label>
+        <input type="text" id="gr_no" name="gr_no" required />
+
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="rollNumber">Roll Number:</label>
+        <input type="text" id="rollNumber" name="rollNumber" required />
+
+        <label for="class">Class:</label>
+        <select id="class" name="class" required>
+          <option value="">--Select Class--</option>
+          <option value="SE">SE</option>
+          <option value="TE">TE</option>
+          <option value="BE">BE</option>
+        </select>
+
+        <label for="division">Division:</label>
+        <input type="text" id="division" name="division" required />
+
+        <label for="labBatch">Batch:</label>
+        <select id="labBatch" name="lab" required>
+          <option value="">--Select Batch--</option>
+          <option value="b1">B1</option>
+          <option value="b2">B2</option>
+          <option value="b3">B3</option>
+          <option value="b4">B4</option>
+        </select>
+      
+        <label for="elective">Elective:</label>
+        <select id="elective" name="elective" required>
+          <option value="">--Select Elective--</option>
+          <option value="A">A</option>
+          <option value="B">B</option>
+          <option value="C">C</option>
+        </select>
+
+        <input type="submit" value="Confirm" />
+      </form>
+    </div>
+  </body>
+</html>

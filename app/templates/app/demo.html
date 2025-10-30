@@ -1,0 +1,189 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/demo.css' %}">
+    <script>
+        function logout() {
+            // Mark logged out and prevent back navigation to this page
+            sessionStorage.clear();
+            if (window.history && window.history.pushState) {
+                window.history.pushState(null, "", window.location.href);
+                window.onpopstate = function () {
+                    window.history.go(1);
+                };
+            }
+            window.location.replace("{% url 'app:faculty_login' %}");
+        }
+
+        // Guard: if there's a logout marker, prevent back navigation
+        (function guardBackNav() {
+            if (window.history && window.history.pushState) {
+                window.history.pushState(null, "", window.location.href);
+                window.onpopstate = function () {
+                    window.history.go(1);
+                };
+            }
+        })();
+        function validateForm() {
+    const name = document.forms["teacherRegistration"]["name"].value;
+    const subject = document.forms["teacherRegistration"]["subject"].value;
+    const year = document.forms["teacherRegistration"]["year"].value;
+    const division = document.forms["teacherRegistration"]["division"].value;
+    const elective = document.forms["teacherRegistration"]["elective"].value;
+    const isElective = document.querySelector('input[name="extensive"]:checked');
+
+    if (name === "" || subject === "" || year === "" || division === "" || !isElective) {
+        alert("All fields must be filled out");
+        return false;
+    }
+
+    if (isElective.value === "yes" && elective === "") {
+        alert("Please select an elective");
+        return false;
+    }
+
+    return true;
+    }
+
+function toggleElectiveDropdown() {
+    const yesOption = document.getElementById("yes");
+    const electiveContainer = document.getElementById("electiveContainer");
+
+    if (yesOption.checked) {
+            electiveContainer.style.display = "block";
+        } else {
+            electiveContainer.style.display = "none";
+        }
+    }
+    </script>
+</head>
+<body>
+    <nav>
+        <a class="brand" href="{% url 'app:demo'%}">
+            <i class="fa-solid fa-comments"></i>
+            <span>College Feedback</span>
+        </a>
+        <ul>
+            <li><a href="{% url 'app:teacher_registration'%}"><i class="fa-solid fa-chalkboard-user"></i> Teacher</a></li>
+            <li><a href="{% url 'app:student_registration'%}"><i class="fa-solid fa-user-graduate"></i> Student</a></li>
+            <li><a href="{% url 'app:teacher_avg_report'%}"><i class="fa-solid fa-book"></i>Report</a></li>
+            <!-- <li><a href="{% url 'app:faculty_login'%}" onclick="event.preventDefault(); logout();"><i class="fa-solid fa-right-to-bracket"></i> Logout</a></li> -->
+        </ul>
+    </nav>
+
+    <main>
+        <h1>Welcome to the Dashboard</h1>
+        <div class="info-container">
+            <div class="info-box">Teacher Count <br>{{ t_count }}<br>
+                <a href="{% url 'app:teacher_list' %}" class="btn">View</a>
+            </div>
+            <div class="info-box">Student Count<br>{{ s_count }}<br>
+                <a href="{% url 'app:student_list' %}" class="btn">View</a>
+            </div>
+            <div class="info-box">Feedback Recieved<br>{{ f_count }}<br>
+                <a href="{% url 'app:feedback_list' %}" class="btn">View</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
+
+
+<!-- {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/demo.css' %}">
+    <script>
+        function logout() {
+            // Mark logged out and prevent back navigation to this page
+            sessionStorage.clear();
+            if (window.history && window.history.pushState) {
+                window.history.pushState(null, "", window.location.href);
+                window.onpopstate = function () {
+                    window.history.go(1);
+                };
+            }
+            window.location.replace("{% url 'app:faculty_login' %}");
+        }
+
+        // Guard: if there's a logout marker, prevent back navigation
+        (function guardBackNav() {
+            if (window.history && window.history.pushState) {
+                window.history.pushState(null, "", window.location.href);
+                window.onpopstate = function () {
+                    window.history.go(1);
+                };
+            }
+        })();
+        function validateForm() {
+    const name = document.forms["teacherRegistration"]["name"].value;
+    const subject = document.forms["teacherRegistration"]["subject"].value;
+    const year = document.forms["teacherRegistration"]["year"].value;
+    const division = document.forms["teacherRegistration"]["division"].value;
+    const elective = document.forms["teacherRegistration"]["elective"].value;
+    const isElective = document.querySelector('input[name="extensive"]:checked');
+
+    if (name === "" || subject === "" || year === "" || division === "" || !isElective) {
+        alert("All fields must be filled out");
+        return false;
+    }
+
+    if (isElective.value === "yes" && elective === "") {
+        alert("Please select an elective");
+        return false;
+    }
+
+    return true;
+    }
+
+function toggleElectiveDropdown() {
+    const yesOption = document.getElementById("yes");
+    const electiveContainer = document.getElementById("electiveContainer");
+
+    if (yesOption.checked) {
+            electiveContainer.style.display = "block";
+        } else {
+            electiveContainer.style.display = "none";
+        }
+    }
+    </script>
+</head>
+<body>
+    <nav>
+        <a class="brand" href="{% url 'app:demo'%}">
+            <i class="fa-solid fa-comments"></i>
+            <span>College Feedback</span>
+        </a>
+        <ul>
+            <li><a href="{% url 'app:teacher_registration'%}"><i class="fa-solid fa-chalkboard-user"></i> Teacher</a></li>
+            <li><a href="{% url 'app:student_registration'%}"><i class="fa-solid fa-user-graduate"></i> Student</a></li>
+            <li><a href="{% url 'app:faculty_login'%}" onclick="event.preventDefault(); logout();"><i class="fa-solid fa-right-to-bracket"></i> Logout</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h1>Welcome to the Dashboard</h1>
+        <div class="info-container">
+            <div class="info-box">Teacher Count<br>
+                <button class="view-btn" onclick="window.location.href='{% url 'app:teacher_list' %}'">View</button>
+            <div class="info-box">Student Count<br>
+                <button class="view-btn" onclick="window.location.href='{% url 'app:student_list' %}'">View</button>
+            <div class="info-box">Feedback Recieved<br>
+                <button class="view-btn" onclick="window.location.href='{% url 'app:feedback_list' %}'">View</button>
+            </div>
+        </div>
+    </main>
+</body>
+</html> -->

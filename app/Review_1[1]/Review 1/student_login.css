@@ -1,0 +1,14 @@
+:root {
+  --primary: #2b6cb0;
+  --primary-hover: #1e4e8c;
+  --bg: linear-gradient(180deg, #e7f6ff 0%, #f7fbff 100%);
+}
+
+.form-container {
+  max-width: 420px;
+}
+
+h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+} 

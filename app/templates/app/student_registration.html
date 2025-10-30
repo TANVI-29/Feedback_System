@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/student_registration.css' %}">
+   
+  </head>
+  {% if messages %}
+  <script>
+    {% for msg in messages %}
+      alert("{{ msg }}");
+    {% endfor %}
+  </script>
+  {% endif %}
+  <body>
+     <nav>
+        <a class="brand" href="{% url 'app:demo'%}">
+            <i class="fa-solid fa-comments"></i>
+            <span>College Feedback</span>
+        </a>
+        <ul>
+            <li><a href="{% url 'app:teacher_registration'%}"><i class="fa-solid fa-chalkboard-user"></i> Teacher</a></li>
+            <li><a href="{% url 'app:student_registration'%}"><i class="fa-solid fa-user-graduate"></i> Student</a></li>
+            <!-- <li><a id="auth-link" href="{% url 'app:faculty_login'%}" onclick="event.preventDefault(); logout();"><i class="fa-solid fa-right-to-bracket"></i> Logout</a></li>
+        </ul> -->
+    </nav>
+
+    <!-- Upload Box -->
+    <div class="upload-box">
+      <h2>Upload Excel or CSV File</h2>
+      <form method="POST"  enctype="multipart/form-data">
+        {% csrf_token %}
+        <label for="file">Select File:</label>
+        <input type="file" name="data_file" id="file" accept=".xlsx,.xls,.csv" required />
+        <br />
+        <button type="submit">Upload</button>
+      </form>
+    </div>
+    
+     <!-- Messages -->
+    
+
+    <!-- Student Registration -->
+    <div class="form-container">
+      <h1>Student Registration</h1>
+      <form method="POST" action="{% url 'app:student_registration' %}">
+        {% csrf_token %}
+        <label for="gr_no">Gr No:</label>
+        <input type="text" id="gr_no" name="gr_no" required />
+
+        <label for="name">Username:</label>
+        <input type="text" id="username" name="username" required />
+
+        <label for="password">Password:</label>
+        <input type="password" id="Password" name="password" required />
+
+        <label for="rollNumber">Roll Number:</label>
+        <input type="text" id="rollNumber" name="rollNumber" required />
+
+        <label for="class">Class:</label>
+        <select id="class" name="class" required>
+          <option value="">--Select Class--</option>
+          <!-- <option value="SE">SE</option> -->
+          <option value="TE">TE</option>
+          <!-- <option value="BE">BE</option> -->
+        </select>
+
+        <label for="division">Division:</label>
+        <input type="text" id="division" name="division" required />
+
+        <label for="labBatch">Batch:</label>
+        <select id="labBatch" name="lab_batch" required>
+          <option value="">--Select Batch--</option>
+          <option value="b1">B1</option>
+          <option value="b2">B2</option>
+          <option value="b3">B3</option>
+          <option value="b4">B4</option>
+        </select>
+      
+        <label for="elective">Elective:</label>
+        <select id="elective" name="elective" required>
+          <option value="">--Select Elective--</option>
+          <option value="Statistics for Artificial Intelligence & Data Science">Statistics for Artificial Intelligence & Data Science</option>
+          <option value="Internet of Things">Internet of Things</option>
+          <option value="Advanced Algorithm">Advanced Algorithm</option>
+        </select>
+
+        <input type="submit" value="Confirm" />
+      </form>
+    </div>
+  </body>
+</html>

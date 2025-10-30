@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Feedback Score</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; line-height: 1.8; }
+        .teacher-score { margin-bottom: 15px; padding: 10px; background: #f8f9fa; border-left: 4px solid #007bff; }
+        .teacher-score strong { color: #007bff; }
+    </style>
+</head>
+<body>
+    <h1>📊 Teacher Feedback Report</h1>
+
+    {% for t in teacher_avg %}
+        <div class="teacher-score">
+            <p>
+                <strong>Prof. {{ t.teacher__name }}</strong> has an average feedback score of 
+                <strong>{{ t.total_avg|floatformat:2 }}</strong> based on student responses.
+                (Q1: {{ t.avg_q1|floatformat:2 }}, Q2: {{ t.avg_q2|floatformat:2 }}, 
+                Q3: {{ t.avg_q3|floatformat:2 }}, Q4: {{ t.avg_q4|floatformat:2 }}, Q5: {{ t.avg_q5|floatformat:2 }})
+            </p>
+        </div>
+    {% empty %}
+        <p>No feedback data available yet.</p>
+    {% endfor %}
+</body>
+</html>

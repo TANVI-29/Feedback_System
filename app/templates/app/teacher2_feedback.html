@@ -1,0 +1,232 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedback</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" >
+    <link rel="stylesheet" href="{% static 'css/feedback.css' %}" >
+</head>
+<body>
+    <div class="feedback-wrap container">
+        <h1 class="title">Student Feedback</h1>
+
+        <div class="header-row">
+            <div class="course-pill">
+                <select id="course" name="course">
+                    <option selected>TE A Computer - AIML Engineering</option>
+                    <option>BE A Computer - AIML Engineering</option>
+                    <option>SE A Computer - AIML Engineering</option>
+                    <option>SE  Computer - AIML Engineering</option>
+                </select>
+            </div>
+            <input class="date-pill" type="date" id="dateInput" />
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" type="button">Theory Feedback</button>
+            <button class="tab" type="button">Practical Feedback</button>
+            <button class="tab" type="button">Library</button>
+            <button class="tab" type="button">Other Facilities</button>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">Questions</h2>
+                   <!-- Theory Feedback Tab -->
+            <form id="feedbackForm"  method="post" action="{% url 'app:feedback_page' %}">
+                {% csrf_token %}
+                <input type="hidden" name="teacher_id" id="teacher_id" value="">
+
+                 <div id="theory-tab" class="tab-content"></div>
+
+                 <div class="teacher-header">
+                    <div class="teacher-code"></div>
+                    <div class="teacher-name">Prof. {{ teacher.name }}</div>
+                    <div class="teacher-subject"> {{ teacher.subject }}</div>
+
+                    <p>Teacher {{ current_index|add:0 }} of {{ total_teachers }}</p>
+                    
+
+                </div>
+                <!-- <div class="teacher-header">
+                    <div class="teacher-code">DWM</div>
+                    <div class="teacher-name">Prof. Varsha Nawale</div>
+                </div> -->
+
+                <div class="select-options">
+                    <div class="option-group">
+                        <label>Rate the communication and teaching skill of the teacher</label>
+                        <select name="q1" required>
+                            <option value="">Select one</option>
+                            <option value="5">Excellent</option>
+                            <option value="4">Very Good</option>
+                            <option value="3">Good</option>
+                            <option value="2">Average</option>
+                            <option value="1">Poor</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label>Rate the teacher was organized, well prepared and used class time efficiently</label>
+                        <select name="q2" required>
+                            <option value="">Select one</option>
+                            <option value="5">Excellent</option>
+                            <option value="4">Very Good</option>
+                            <option value="3">Good</option>
+                            <option value="2">Average</option>
+                            <option value="1">Poor</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label>Rate the teachers who encourage you to ask the questions/doubts in the class</label>
+                        <select name="q3" required>
+                            <option value="">Select one</option>
+                            <option value="5">Excellent</option>
+                            <option value="4">Very Good</option>
+                            <option value="3">Good</option>
+                            <option value="2">Average</option>
+                            <option value="1">Poor</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label>Rate the class is interesting and lively</label>
+                        <select name="q4" required>
+                            <option value="">Select one</option>
+                            <option value="5">Excellent</option>
+                            <option value="4">Very Good</option>
+                            <option value="3">Good</option>
+                            <option value="2">Average</option>
+                            <option value="1">Poor</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label>Rate the teacher's impartiality and help irrespective of culture/background</label>
+                        <select name="q5" required>
+                            <option value="">Select one</option>
+                            <option value="5">Excellent</option>
+                            <option value="4">Very Good</option>
+                            <option value="3">Good</option>
+                            <option value="2">Average</option>
+                            <option value="1">Poor</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                   {% if current_index > 1 %}
+                   <button type="submit" name="previous" class="button ghost">← Previous</button>
+                   {% endif %}
+
+                   {% if current_index < total_teachers %}
+                   <button type="submit" name="next" class="button">Next →</button>
+                   {% else %}
+                   <button type="submit" name="submit" class="button">Submit</button>
+                   {% endif %}
+                </div>
+
+                <!-- <div class="actions">
+                    <button type="button" class="button ghost" onclick="goToPrevious()">← Previous</button>
+                    <button type="button" class="button" onclick="goToNext()">Next →</button>
+                </div>
+
+                <div class="submit-row">
+                    <input type="reset" value="Reset">
+                    <input id="submitBtn" type="submit" value="Submit" disabled>
+                </div> -->
+            </form> -->
+        </div>
+    </div>
+
+    <script>
+
+
+(function() {
+    // ✅ Auto-fill today's date
+    const input = document.getElementById('dateInput');
+    if (input && !input.value) {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        input.value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    // ✅ Teacher list from Django
+    // const teachers = [
+    //    {% for teacher in teachers %}
+    //    {id: {{ teacher.id }}, code: "{{ teacher.code|escapejs }}", name: "{{ teacher.name|escapejs }}"}{% if not forloop.last %},{% endif %}
+    //    {% endfor %}
+    // ];
+    console.log('Teachers:', teachers);
+    let currentTeacherIndex = 0;
+    const form = document.getElementById('feedbackForm');
+
+    function updateTeacher() {
+        const teacherCodeElem = document.querySelector('.teacher-code');
+        const teacherNameElem = document.querySelector('.teacher-name');
+
+        const teacher = teachers[currentTeacherIndex];
+        teacherCodeElem.textContent = teacher.code;
+        teacherNameElem.textContent = teacher.name;
+        document.getElementById('teacher_id').value = teacher.id; 
+
+        // reset form select values
+        const selects = form.querySelectorAll('select[required]');
+        selects.forEach(s => s.value = '');
+    }
+
+    // ✅ Handle Next button
+    window.goToNext = function() {
+        const selects = Array.from(form.querySelectorAll('select[required]'));
+        const allAnswered = selects.every(s => s.value && s.value.trim() !== '');
+        if (!allAnswered) {
+            alert('⚠️ Please answer all questions before going to next teacher.');
+            return;
+        }
+
+        if (currentTeacherIndex < teachers.length - 1) {
+            form.submit(); // saves current teacher feedback to backend
+            currentTeacherIndex++;
+            updateTeacher();
+        } else {
+            alert('✅ All teachers completed. Click Submit to finish.');
+        }
+    }
+
+    // ✅ Handle Previous button
+    window.goToPrevious = function() {
+        if (currentTeacherIndex > 0) {
+            currentTeacherIndex--;
+            updateTeacher();
+        } else {
+            alert('This is the first teacher!');
+        }
+    }
+
+    // ✅ Handle Final Submit
+    form.addEventListener('submit', function(e) {
+        const selects = Array.from(form.querySelectorAll('select[required]'));
+        const allAnswered = selects.every(s => s.value && s.value.trim() !== '');
+        if (!allAnswered) {
+            e.preventDefault();
+            alert('⚠️ Please answer all questions before submitting.');
+        }
+    });
+
+    // Load first teacher initially
+    updateTeacher();
+})();
+
+
+
+
+
+
+    
+
+       
+
+
+    </script>
+</body>
+</html>

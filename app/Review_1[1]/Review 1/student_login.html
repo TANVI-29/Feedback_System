@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="student_login.css">
+  <script>
+    function validateForm() {
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      if (username === "" || password === "") {
+        alert("Please fill in all fields.");
+        return false;
+      }
+      window.location.href = "studfeed.html"
+      return false;
+    }
+  </script>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Student Login</h2>
+    <form name="studentLogin" method="POST" action="studfeed.html" onsubmit="return validateForm()">
+      <label for="username">Login ID</label>
+      <input type="text" id="username" name="username" placeholder="Login ID" required>
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</body>
+</html>

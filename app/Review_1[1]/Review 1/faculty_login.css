@@ -1,0 +1,32 @@
+:root {
+  --primary: #2b6cb0;
+  --primary-hover: #1e4e8c;
+  --bg: linear-gradient(180deg, #e6f0ff 0%, #f5f8ff 100%);
+}
+
+/* Center the page content beneath the sticky navbar */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-container {
+  max-width: 380px;
+  margin: auto; /* centers vertically and horizontally within the flex column */
+}
+
+.form-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-container input[type="submit"] {
+  width: 100%;
+  margin-top: 8px;
+}
+
+h1 {
+  font-size: 22px;
+} 
